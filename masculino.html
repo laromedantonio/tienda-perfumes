@@ -43,7 +43,20 @@ body,body.page-leaving{opacity:1!important;transform:none!important;transition:n
 main{opacity:1;transform:translateY(0);animation:store-page-enter .26s ease both;transition:opacity .22s ease,transform .22s ease}
 body.page-leaving main{opacity:0;transform:translateY(5px);animation:none}
 @keyframes store-page-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){main{animation:none;transition:none}}</style>
+@media(prefers-reduced-motion:reduce){main{animation:none;transition:none}}/* En teléfonos, deja las cuatro secciones siempre visibles */
+@media(max-width:760px){
+header{height:auto;min-height:0}
+.nav{width:calc(100% - 24px);height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,38vw);grid-template-rows:50px 38px;gap:0 10px;padding:3px 0 0;align-items:center}
+.brand{grid-column:1;grid-row:1;min-width:0;gap:7px;font-size:clamp(17px,4.8vw,20px);letter-spacing:-.5px}
+.brand img{width:32px;height:32px;flex:0 0 32px}
+.menu-toggle{display:none!important}
+.nav-search{grid-column:2;grid-row:1;position:relative;top:auto;right:auto;transform:none;width:100%;min-width:0;flex-basis:auto;margin:0}
+.search-field{height:34px;padding:0 9px;gap:6px}.search-field span{font-size:18px}.search-field input{font-size:10px;min-width:0}.search-field input::placeholder{font-size:10px}
+.nav>nav,.nav>nav.open{grid-column:1/-1;grid-row:2;position:static;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:0;padding:0 2px 4px;background:transparent;border:0}
+.nav>nav a{display:block;flex:0 0 auto;padding:7px 0;border:0;font-size:clamp(9px,2.75vw,11px);letter-spacing:.45px;white-space:nowrap}
+.search-results{top:calc(100% + 6px);right:0;left:auto;width:min(350px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+}
+@media(max-width:360px){.nav{grid-template-columns:minmax(0,1fr) minmax(118px,37vw);gap:0 7px}.brand{font-size:16px;gap:5px}.brand img{width:29px;height:29px;flex-basis:29px}.nav>nav{gap:5px}.nav>nav a{font-size:9px;letter-spacing:.25px}}</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html" aria-label="L’Arome d’Antonio, inicio"><img src="logo-larome.png" alt=""><span>L’Arome <span>d’Antonio</span></span></a><button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button><nav id="nav"><a href="index.html">Inicio</a><a class="active" data-category="Caballero" href="masculino.html">Caballero</a><a data-category="Dama" href="femenino.html">Dama</a><a data-category="Unisex" href="unisex.html">Unisex</a></nav><div class="search-wrap nav-search"><label class="sr-only" for="product-search">Buscar perfume</label><div class="search-field"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Buscar perfume" autocomplete="off" aria-autocomplete="list" aria-controls="search-results"></div><div id="search-results" class="search-results" role="listbox" hidden></div></div></div></header>
